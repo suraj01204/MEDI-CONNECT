@@ -1,0 +1,135 @@
+import { PlanId, SubscriptionPlan } from '../types';
+
+export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
+  {
+    id: 'basic',
+    name: 'Basic',
+    badge: 'Essential Storefront',
+    priceMonthly: 499,
+    priceAnnual: 4990,
+    tagline: 'Clean, minimal green-and-white storefront for neighborhood pharmacies.',
+    themeLabel: 'Soft Green & White',
+    description:
+      'Everything a verified local pharmacy needs to go digital with its own subdomain, medicine catalogue, and QR code.',
+    features: [
+      'Dedicated pharmacy subdomain (yourstore.mediconnect.in)',
+      'Soft green & white clean minimal storefront theme',
+      'Pharmacy profile, address, hours & pharmacist details',
+      'Medicine catalogue with categories & stock status',
+      'Medicine search & basic availability tags',
+      'One-tap Call Pharmacy button',
+      'Permanent QR code preview & PNG download',
+      'Listed on MediConnect central discovery after approval',
+    ],
+    capabilities: {
+      promotionalBanners: false,
+      multiplePromotions: false,
+      featuredMedicines: false,
+      advancedFilters: false,
+      whatsappEnquiry: false,
+      basicAnalytics: false,
+      advancedAnalytics: false,
+      lowStockAlerts: false,
+      bulkUpload: false,
+      staffAccounts: false,
+      customBranding: false,
+      exportReports: false,
+    },
+    limits: {
+      maxMedicines: 250,
+      maxStaff: 1,
+      maxOffers: 0,
+    },
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    badge: 'Most Popular',
+    priceMonthly: 1199,
+    priceAnnual: 11990,
+    tagline: 'Modern teal-and-blue storefront with offers, featured medicines & WhatsApp.',
+    themeLabel: 'Teal, Blue & White',
+    description:
+      'Built for growing pharmacies that want higher customer engagement, featured highlights, and WhatsApp enquiries.',
+    isPopular: true,
+    features: [
+      'Everything in Basic plan',
+      'Modern teal, blue & white refined storefront theme',
+      'Promotional banner & store offers section',
+      'Featured medicines showcase',
+      'Enhanced medicine search & multi-facet filtering',
+      'Direct WhatsApp enquiry integration',
+      'Enhanced branding & custom storefront tagline',
+      'Basic storefront analytics (views, searches & QR scans)',
+    ],
+    capabilities: {
+      promotionalBanners: true,
+      multiplePromotions: false,
+      featuredMedicines: true,
+      advancedFilters: true,
+      whatsappEnquiry: true,
+      basicAnalytics: true,
+      advancedAnalytics: false,
+      lowStockAlerts: false,
+      bulkUpload: false,
+      staffAccounts: false,
+      customBranding: true,
+      exportReports: false,
+    },
+    limits: {
+      maxMedicines: 1000,
+      maxStaff: 2,
+      maxOffers: 2,
+    },
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    badge: 'Flagship Experience',
+    priceMonthly: 2499,
+    priceAnnual: 24990,
+    tagline: 'Rich purple-and-white executive storefront with analytics, bulk CSV & staff roles.',
+    themeLabel: 'Rich Purple, White & Gold Accent',
+    description:
+      'Designed for multi-counter pharmacies and flagship stores demanding maximum brand distinction and operational depth.',
+    features: [
+      'Everything in Premium plan',
+      'Rich purple & white executive storefront with tasteful gold accents',
+      'Multiple promotional sections & custom campaign highlights',
+      'Advanced storefront customization & editorial stats',
+      'Low-stock alerts & inventory health insights',
+      'Bulk CSV medicine upload with preview',
+      'Advanced analytics & downloadable inventory reports',
+      'Multiple staff accounts with role assignments',
+    ],
+    capabilities: {
+      promotionalBanners: true,
+      multiplePromotions: true,
+      featuredMedicines: true,
+      advancedFilters: true,
+      whatsappEnquiry: true,
+      basicAnalytics: true,
+      advancedAnalytics: true,
+      lowStockAlerts: true,
+      bulkUpload: true,
+      staffAccounts: true,
+      customBranding: true,
+      exportReports: true,
+    },
+    limits: {
+      maxMedicines: 'unlimited',
+      maxStaff: 10,
+      maxOffers: 6,
+    },
+  },
+];
+
+export const PLAN_MAP: Record<PlanId, SubscriptionPlan> = {
+  basic: SUBSCRIPTION_PLANS[0],
+  premium: SUBSCRIPTION_PLANS[1],
+  pro: SUBSCRIPTION_PLANS[2],
+};
+
+export function getPlan(planId: PlanId): SubscriptionPlan {
+  return PLAN_MAP[planId] ?? PLAN_MAP.basic;
+}
